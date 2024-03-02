@@ -1,3 +1,5 @@
+# Some tips and tricks for working with NNsight
+
 ```python
 with model.trace('...'):
 
