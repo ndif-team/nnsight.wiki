@@ -1,4 +1,4 @@
-# General
+# General Notes
 
 - Trace will collect gradients by default. You can use `torch.no_grad()` to speed things up if you're not working with gradients.
 
