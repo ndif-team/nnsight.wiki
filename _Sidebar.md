@@ -1,1 +1,0 @@
-[Envoy](https://github.com/JadenFiotto-Kaufman/nnsight/wiki/Accessing-Module-Shapes-Outside-a-Trace-Context)
