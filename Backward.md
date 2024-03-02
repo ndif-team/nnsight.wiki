@@ -6,7 +6,7 @@
 
 Calling `.backward()` on any tensor in the tracing context informs nnsight that future calls to `.grad` should use refer to the gradients of the next backward pass.
 
-```
+```python
 with model.trace('test'):
     x = model.gpt_neox.layers[0].mlp.output
     w = model.gpt_neox.layers[3].mlp.output
@@ -16,4 +16,6 @@ with model.trace('test'):
     g2 = x.grad.save()
     w.value[...,1].backward()
 ```
+
+
 
