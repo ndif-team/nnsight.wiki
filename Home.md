@@ -1,1 +1,1 @@
-[Contributing](link)
+[Contributing](https://github.com/ndif-team/nnsight/wiki/Contributing)
