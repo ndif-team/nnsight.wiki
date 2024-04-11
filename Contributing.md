@@ -8,37 +8,45 @@ The source documentation is stored within the [nnsight/docs](https://github.com/
 
 
 `_static` 
-Contains static assets including `/css` stylesheets, `/js` for animations and custom components, and various images.
-<br/>
+- Contains static assets including `/css` stylesheets, `/js` for animations and custom components, and various images.
 
 `_templates`
-`.html` patterns which extend the base documentation.
-- `layout.html` extends the bese `<head>` with links to the site's `.css` files. When the documentation is generated, these links include a version reference so user's browser renders the new `.css`.
-- `ndif_status.html` is a script which changes the color/icon of the status icon.
-<br/>
+- `.html` patterns which extend the base documentation.
+    - `layout.html` extends the bese `<head>` with links to the site's `.css` files. When the documentation is generated, these links include a version reference so user's browser renders the new `.css`.
+    - `ndif_status.html` is a script which changes the color/icon of the status icon.
 
 `documentation`
-We use the [autodoc](https://www.sphinx-doc.org/en/master/usage/extensions/autodoc.html) extension to generate documentation from docstrings in the source code. On each page, you'll find automodule "directives" with references to NNsight source files.
-<br/>
+- We use the [autodoc](https://www.sphinx-doc.org/en/master/usage/extensions/autodoc.html) extension to generate documentation from docstrings in the source code. On each page, you'll find automodule "directives" with references to NNsight source files.
 
 `notebooks`
 - `features` contains notebook tutorials for core NNsight features.
 - `tutorials` contains notebooks for the tutorials section.
-<br/>
 
 `conf.py`
-The [build configuration file](https://www.sphinx-doc.org/en/master/usage/configuration.html) contains configs for customizing Sphinx input and output behavior. There's a lot happening here, so see the section **Documentation Configs** for more.
-<br/>
+- The [build configuration file](https://www.sphinx-doc.org/en/master/usage/configuration.html) contains configs for customizing Sphinx input and output behavior. There's a lot happening here, so see the section **Documentation Configs** for more.
 
 `index.rst`
-Like `index.html`, this is the default page for the website. We use the `raw` directive to use `.html` directly within `.rst` files.
-<br/>
+- Like `index.html`, this is the default page for the website. We use the `raw` directive to use `.html` directly within `.rst` files.
 
 `...`
-Then, all the other `.rst` files for documentation pages.
+- Then, all the other `.rst` files for documentation pages.
 
-## Installing Documentation Requirements
+## Installing and Building Documentation
 
-Run `pip install -r requirements.txt` from the `nnsight/docs` directory. You can see a list of requirements [here](https://github.com/ndif-team/nnsight/blob/docs/docs/requirements.txt).
+Run `pip install -r requirements.txt` from the `nnsight/docs` directory. This installs the list of requirements from [here](https://github.com/ndif-team/nnsight/blob/docs/docs/requirements.txt).
 
+To build the documentation, run `make dirhtml` from the `docs/source` directory. This will create a `docs/build/dirhtml` directory containing the generated html. 
 
+If you would like changes to be reflected on the actual website, clone the [ndif-website](https://github.com/ndif-team/nnsight-website) repository. Then, copy the files from `docs/build/dirhtml` into the `public` folder inside `ndif-website`.
+
+# Documentation Configs
+
+`conf.py` is a configuration file for the Sphinx documentation builder. 
+
+`extensions` is a list of extensions which enable special features in our documentation. Two notable extensions are: 
+- `sphinx.ext.napoleon` for automatically generating documentation from NumPy and Google style docstrings. 
+- `nbsphinx` for automaticaly rendering `.ipynb` (Jupyter notebooks) as html output. 
+
+`html_context` adds variables that are accessible across all html templates.
+
+Our documentation uses the PyData Theme. Theme specific settings are under `html_theme_options`. You can read more in the [PyData User Guide](https://pydata-sphinx-theme.readthedocs.io/en/stable/user_guide/index.html).
