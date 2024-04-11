@@ -122,10 +122,12 @@ Titles and section headings should be underlines by certain characters. The numb
 
 Directives MUST have a line break under them before the start of their content or they will not render. This goes for arguments as well. 
 
-Now, to add a link we'll simply update the content and include an inline tag.
+Now, to add a link we'll simply update the content and include an inline tag. See more in this [guide](https://sublime-and-sphinx-guide.readthedocs.io/en/latest/references.html)
 
 ```
-**NNsight** (/ɛn.saɪt/) is a package for the interpreting and manipulating the internals of deep learning models. You should also check out this link: `example link <http://example.com>`_
+**NNsight** (/ɛn.saɪt/) is a package for the interpreting and...
+
+You should also check out this link: `example link <http://example.com>`_
 ```
 
 Finally, run `make dirhtml` and optionally view your changes on a local server before committing. 
