@@ -18,7 +18,7 @@ NNsight uses [Sphinx](https://www.sphinx-doc.org/en/master/faq.html) to create s
 - `tutorials` contains notebooks for the tutorials section.
 
 `conf.py`
-- The [build configuration file](https://www.sphinx-doc.org/en/master/usage/configuration.html) contains configs for customizing Sphinx input and output behavior. There's a lot happening here, so see the section **Documentation Configs** for more.
+- The [build configuration file](https://www.sphinx-doc.org/en/master/usage/configuration.html) contains configs for customizing Sphinx input and output behavior. See **Documentation Configs** for more.
 
 `index.rst`
 - Like `index.html`, this is the default page for the website. We use the `raw` directive to use html directly within .rst files.
@@ -27,7 +27,7 @@ NNsight uses [Sphinx](https://www.sphinx-doc.org/en/master/faq.html) to create s
 
 Run `pip install -r requirements.txt` from the `nnsight/docs` directory. This installs the list of requirements from [here](https://github.com/ndif-team/nnsight/blob/docs/docs/requirements.txt). 
 
-To build the documentation, run `make dirhtml` from the `docs/source` directory. This will create a `docs/build/dirhtml` directory containing the generated html. You can see your changes live by starting a python server `python3 -m http.server` from the build directory.
+To build the documentation, run `make dirhtml` from the `docs/source` directory. This will create a `docs/build/dirhtml` directory containing the generated html. You can see your changes live by starting a python server `python3 -m http.server` from the `dirhtml` directory.
 
 If you would like changes to be reflected on the actual website, clone the [ndif-website](https://github.com/ndif-team/nnsight-website) repository. Then, copy the files from `docs/build/dirhtml` into the `public` folder inside `ndif-website`.
 
@@ -49,7 +49,7 @@ Let's walk through adding a new tutorial to the documentation.
 
 Create a Jupyter notebook. The first cell of the notebook should be a markdown cell containing the title of the notebook as an H1 tag. This header will be rendered as the name of the notebook whenever it's referenced in the documentation. 
 
-Add whatever content to the notebook. `nbsphinx` will render the output cells of the notebook, so you can run all and retain interactive graphs and components in the browser. 
+Add your content to the notebook. `nbsphinx` will render the output cells of the notebook, so you can run all and retain interactive graphs and components in the browser. 
 
 Copy the notebook to `docs/source/notebooks/tutorials`. The notebook will automatically be added to the filetree under tutorials. To understand why, let's look at some snippets from `tutorials.rst`.
 
@@ -80,5 +80,24 @@ Copy the notebook to `docs/source/notebooks/tutorials`. The notebook will automa
       </div>
 ```
 
-This directive is from the [Sphinx Design](https://sphinx-design.readthedocs.io/en/pydata-theme/) extension. Sphinx Design offers a collection of theme specific bootstrap components. Here, we have a grid item containing the raw directive. This allows us to customize the content of our grid item using html.
+This directive is from the [Sphinx Design](https://sphinx-design.readthedocs.io/en/pydata-theme/) extension. Sphinx Design offers a collection of theme specific bootstrap components. Here, we have a grid item containing the raw directive. This allows us to customize the content of our grid item using html. Note that you'll have to add another grid item to have your tutorial appear as a card on the main page. 
 
+Now that we've added a notebook, navigate to `docs` and run `make dirhtml` with Sphinx and other requirements installed on your system. If you notice your changes aren't appearing, run `make clean` to clear the build directory and run `make dirhtml` again. You can view your changes live by running `python3 -m http.server` from the `dirhtml` directory.
+
+Finally, copy the files over `ndif-website/public` and commit on both repositories. 
+
+## Example: Changing a Header Link
+
+The header, and most components that persist across all pages, are configured by the theme. You can change these settings under `conf.py`.
+
+Inside of `conf.py`, edit the `icon_links` value under `html_theme_options`.
+
+```python
+{
+  "name": "Discord",
+  "url": "YOUR LINK",
+  "icon": "fa-brands fa-discord",
+},
+```
+
+Like before, run `make dirhtml` and optionally view your changes on a local server before committing. 
