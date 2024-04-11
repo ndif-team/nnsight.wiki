@@ -1,10 +1,6 @@
-# Getting Started
-
 ## File Structure
 
-NNsight uses [Sphinx](https://www.sphinx-doc.org/en/master/faq.html) to create static documentation from .rst (reStructuredText) files. 
-
-The source documentation is stored within the [nnsight/docs](https://github.com/ndif-team/nnsight/tree/main/docs) directory of the project. Within this directory, you'll find the following.
+NNsight uses [Sphinx](https://www.sphinx-doc.org/en/master/faq.html) to create static documentation from .rst (reStructuredText) files. The source documentation is stored within the [nnsight/docs](https://github.com/ndif-team/nnsight/tree/main/docs) directory of the project. Inside, you'll find:
 
 
 `_static` 
@@ -25,25 +21,64 @@ The source documentation is stored within the [nnsight/docs](https://github.com/
 - The [build configuration file](https://www.sphinx-doc.org/en/master/usage/configuration.html) contains configs for customizing Sphinx input and output behavior. There's a lot happening here, so see the section **Documentation Configs** for more.
 
 `index.rst`
-- Like `index.html`, this is the default page for the website. We use the `raw` directive to use HTML directly within .rst files.
-
-`...`
-- Then, all the other .rst files for documentation pages.
+- Like `index.html`, this is the default page for the website. We use the `raw` directive to use html directly within .rst files.
 
 ## Installing and Building Documentation
 
-Run `pip install -r requirements.txt` from the `nnsight/docs` directory. This installs the list of requirements from [here](https://github.com/ndif-team/nnsight/blob/docs/docs/requirements.txt). To build the documentation, run `make dirhtml` from the `docs/source` directory. This will create a `docs/build/dirhtml` directory containing the generated html. To see your changes live, start a python server `python3 -m http.server` from the `build/dirhtml` directory.
+Run `pip install -r requirements.txt` from the `nnsight/docs` directory. This installs the list of requirements from [here](https://github.com/ndif-team/nnsight/blob/docs/docs/requirements.txt). 
+
+To build the documentation, run `make dirhtml` from the `docs/source` directory. This will create a `docs/build/dirhtml` directory containing the generated html. You can see your changes live by starting a python server `python3 -m http.server` from the build directory.
 
 If you would like changes to be reflected on the actual website, clone the [ndif-website](https://github.com/ndif-team/nnsight-website) repository. Then, copy the files from `docs/build/dirhtml` into the `public` folder inside `ndif-website`.
 
-# Documentation Configs
+## Documentation Configs
 
 `conf.py` is a configuration file for the Sphinx documentation builder. 
 
 `extensions` is a list of extensions which enable special features in our documentation. Two notable extensions are: 
 - `sphinx.ext.napoleon` for automatically generating documentation from NumPy and Google style docstrings. 
-- `nbsphinx` for automaticaly rendering `.ipynb` (Jupyter notebooks) as html output. 
+- `nbsphinx` for automaticaly rendering Jupyter notebooks as html output. 
 
 `html_context` adds variables that are accessible across all html templates.
 
 Our documentation uses the PyData Theme. Theme specific settings are under `html_theme_options`. You can read more in the [PyData User Guide](https://pydata-sphinx-theme.readthedocs.io/en/stable/user_guide/index.html).
+
+## Example: Adding a new tutorial
+
+Let's walk through adding a new tutorial to the documentation.
+
+Create a Jupyter notebook. The first cell of the notebook should be a markdown cell containing the title of the notebook as an H1 tag. This header will be rendered as the name of the notebook whenever it's referenced in the documentation. 
+
+Add whatever content to the notebook. `nbsphinx` will render the output cells of the notebook, so you can run all and retain interactive graphs and components in the browser. 
+
+Copy the notebook to `docs/source/notebooks/tutorials`. The notebook will automatically be added to the filetree under tutorials. To understand why, let's look at some snippets from `tutorials.rst`.
+
+```
+.. toctree::
+   :glob:
+   :maxdepth: 1
+
+   notebooks/tutorials/*
+```
+
+`.. ::` indicates a directive, or a command for reStructuredText to interpret a block of context in a certain way. Specifically, the `.. toctree::` directive links documents in a hierarchical format. The `:glob:` argument tells sphinx to render all files in the list of available documents.
+
+```html
+.. grid-item-card:: 
+  :link: notebooks/tutorials/sae.ipynb
+  :class-card: code-surface
+  :class-body: code-surface
+
+  .. raw:: html
+
+      <div class="d-flex align-items-center">
+        <img src="..." class="img-fluid" style="max-width: 50px; margin-right: 20px;">
+        <div>
+            <h5 class="code-surface card-title">Dictionary Learning</h5>
+            <p class="code-surface card-text">Sparse autoencoders</p>
+        </div>
+      </div>
+```
+
+This directive is from the [Sphinx Design](https://sphinx-design.readthedocs.io/en/pydata-theme/) extension. Sphinx Design offers a collection of theme specific bootstrap components. Here, we have a grid item containing the raw directive. This allows us to customize the content of our grid item using html.
+
