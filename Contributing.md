@@ -86,7 +86,7 @@ Now that we've added a notebook, navigate to `docs` and run `make dirhtml` with 
 
 Finally, copy the files over `ndif-website/public` and commit on both repositories. 
 
-## Example: Changing a Header Link
+## Example: Changing a header link
 
 The header, and most components that persist across all pages, are configured by the theme. You can change these settings under `conf.py`.
 
@@ -101,3 +101,31 @@ Inside of `conf.py`, edit the `icon_links` value under `html_theme_options`.
 ```
 
 Like before, run `make dirhtml` and optionally view your changes on a local server before committing. 
+
+## Example: Changing the content on a page
+
+Let's add a link to some other website on the getting started page, `start.rst`. Take note of a couple quirks of reStructuredText.
+
+```
+Getting Started
+===============
+```
+
+Titles and section headings should be underlines by certain characters. The number of characters used in the underline should be the same length as the title, or the rst parser will yell at you. See [basics](https://www.sphinx-doc.org/en/master/usage/restructuredtext/basics.html) for more.
+
+```
+.. code-block:: console
+  :example-argument:
+
+  pip install nnsight
+```
+
+Directives MUST have a line break under them before the start of their content or they will not render. This goes for arguments as well. 
+
+Now, to add a link we'll simply update the content and include an inline tag.
+
+```
+**NNsight** (/ɛn.saɪt/) is a package for the interpreting and manipulating the internals of deep learning models. You should also check out this link: `example link <http://example.com>`_
+```
+
+Finally, run `make dirhtml` and optionally view your changes on a local server before committing. 
