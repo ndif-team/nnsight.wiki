@@ -1,6 +1,6 @@
 ## File Structure
 
-NNsight uses [Sphinx](https://www.sphinx-doc.org/en/master/faq.html) to create static documentation from .rst (reStructuredText) files. The source documentation is stored within the [nnsight/docs](https://github.com/ndif-team/nnsight/tree/main/docs) directory of the project. Inside, you'll find:
+NNsight uses [Sphinx](https://www.sphinx-doc.org/en/master/faq.html) to create static documentation from .rst (reStructuredText) files. The source documentation is stored within the [nnsight-docs](https://github.com/ndif-team/nnsight-docs) repository. Inside, you'll find:
 
 
 `_static` 
