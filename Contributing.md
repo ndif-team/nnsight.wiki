@@ -29,7 +29,7 @@ Run `pip install -r requirements.txt` from the `nnsight/docs` directory. This in
 
 To build the documentation, run `make dirhtml` from the `docs/source` directory. This will create a `docs/build/dirhtml` directory containing the generated html. You can see your changes live by starting a python server `python3 -m http.server` from the `dirhtml` directory.
 
-If you would like changes to be reflected on the actual website, clone the [ndif-website](https://github.com/ndif-team/nnsight-website) repository. Then, copy the files from `docs/build/dirhtml` into the `public` folder inside `ndif-website`.
+If you would like changes to be reflected on the actual website, clone the [nnsight-website](https://github.com/ndif-team/nnsight-website) repository. Then, copy the files from `docs/build/dirhtml` into the `public` folder inside `nnsight-website`.
 
 ## Documentation Configs
 
